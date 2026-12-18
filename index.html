@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampüsFırsat | Öğrenci Fırsatları</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">🎓</span>
+            Kampüs<span>Fırsat</span>
+        </a>
+
+        <nav>
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#kategoriler">Kategoriler</a>
+            <a href="#firsatlar">Fırsatlar</a>
+        </nav>
+
+        <button class="favorite-button" onclick="showFavorites()">
+            ♡ Favorilerim
+            <span id="favorite-count">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="anasayfa">
+            <div class="hero-content">
+                <span class="hero-label">🎉 Öğrencilere özel fırsatlar</span>
+
+                <h1>
+                    Öğrenciliğin
+                    <span>avantajlarını</span>
+                    keşfet!
+                </h1>
+
+                <p>
+                    Bütçeni düşün, fırsatları kaçırma.
+                    İhtiyacın olan öğrenci indirimleri
+                    artık tek bir yerde.
+                </p>
+
+                <a href="#firsatlar" class="hero-button">
+                    Fırsatları keşfet →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="discount-circle">
+                    <span>ÖĞRENCİLERE</span>
+                    <strong>ÖZEL</strong>
+                    <span>FIRSATLAR</span>
+                    <div>🎁</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section" id="kategoriler">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">KEŞFET</span>
+                    <h2>Kategoriler</h2>
+                </div>
+                <p>Sana uygun fırsatı bul.</p>
+            </div>
+
+            <div class="categories" id="category-list">
+                <button class="category-card active" onclick="filterCategory('Tümü', this)">
+                    <span>✨</span>
+                    <strong>Tümü</strong>
+                </button>
+
+                <button class="category-card" onclick="filterCategory('Yemek', this)">
+                    <span>🍔</span>
+                    <strong>Yemek</strong>
+                </button>
+
+                <button class="category-card" onclick="filterCategory('Giyim', this)">
+                    <span>👕</span>
+                    <strong>Giyim</strong>
+                </button>
+
+                <button class="category-card" onclick="filterCategory('Teknoloji', this)">
+                    <span>💻</span>
+                    <strong>Teknoloji</strong>
+                </button>
+
+                <button class="category-card" onclick="filterCategory('Eğlence', this)">
+                    <span>🎬</span>
+                    <strong>Eğlence</strong>
+                </button>
+
+                <button class="category-card" onclick="filterCategory('Eğitim', this)">
+                    <span>📚</span>
+                    <strong>Eğitim</strong>
+                </button>
+            </div>
+        </section>
+
+        <section class="deals-section" id="firsatlar">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SENİN İÇİN SEÇTİKLERİMİZ</span>
+                    <h2>Öne çıkan fırsatlar</h2>
+                </div>
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Marka veya fırsat ara..."
+                    oninput="searchDeals()"
+                >
+            </div>
+
+            <div class="deals-grid" id="deals-container">
+                <!-- Kampanyalar JavaScript ile buraya gelecek -->
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Sen de fırsatları kaçırma!</h2>
+            <p>KampüsFırsat ile öğrenci avantajlarını keşfet.</p>
+            <a href="#firsatlar">Fırsatları incele →</a>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">
+            🎓 Kampüs<span>Fırsat</span>
+        </a>
+        <p>Öğrenciliğin avantajlarını keşfet!</p>
+        <small>© 2026 KampüsFırsat | Öğrenciler için geliştirildi.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

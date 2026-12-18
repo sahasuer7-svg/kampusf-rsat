@@ -1,0 +1,647 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --purple: #7046D8;
+    --dark-purple: #42258F;
+    --yellow: #FFD84D;
+    --background: #FAF9FE;
+    --text: #25213A;
+    --muted: #777386;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 80px;
+    padding: 15px 8%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 18px rgba(40, 20, 90, 0.05);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--purple);
+}
+
+.logo span:last-child {
+    color: var(--yellow);
+}
+
+.logo-icon {
+    margin-right: 5px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.navbar nav a:hover {
+    color: var(--purple);
+}
+
+.favorite-button {
+    border: 0;
+    background: #F0EBFC;
+    color: var(--purple);
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-weight: 800;
+}
+
+#favorite-count {
+    background: var(--purple);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 5px;
+}
+
+/* HERO */
+
+.hero {
+    margin: 35px auto;
+    width: 84%;
+    min-height: 390px;
+    padding: 55px 7%;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #42258F, #8059E5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    color: white;
+    gap: 25px;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.13;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    margin: 20px 0 28px;
+    color: #E9E1FF;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark-purple);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 900;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.discount-circle {
+    width: 230px;
+    height: 230px;
+    background: var(--yellow);
+    border-radius: 50%;
+    color: var(--dark-purple);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(8deg);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.discount-circle strong {
+    font-size: 43px;
+    font-weight: 900;
+}
+
+.discount-circle span {
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.discount-circle div {
+    font-size: 30px;
+}
+
+/* SECTIONS */
+
+.categories-section,
+.deals-section {
+    width: 84%;
+    margin: 75px auto;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    color: var(--purple);
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    border: 1px solid #ECE8F5;
+    background: white;
+    border-radius: 18px;
+    padding: 22px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.category-card span {
+    font-size: 29px;
+}
+
+.category-card strong {
+    font-size: 13px;
+}
+
+.category-card:hover,
+.category-card.active {
+    border-color: var(--purple);
+    background: #F1EBFF;
+    transform: translateY(-4px);
+}
+
+/* SEARCH */
+
+#search-input {
+    width: 260px;
+    padding: 13px 17px;
+    border: 1px solid #E7E2F0;
+    border-radius: 12px;
+    outline: none;
+    background: white;
+}
+
+#search-input:focus {
+    border-color: var(--purple);
+}
+
+/* DEAL CARDS */
+
+.deals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.deal-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #ECE8F5;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.deal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(60, 35, 120, 0.10);
+}
+
+.deal-image {
+    height: 175px;
+    position: relative;
+    background: #F0EBFC;
+    overflow: hidden;
+}
+
+.deal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.deal-card:hover .deal-image img {
+    transform: scale(1.05);
+}
+
+.discount-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--yellow);
+    color: var(--dark-purple);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.deal-content {
+    padding: 20px;
+}
+
+.deal-category {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--purple);
+    text-transform: uppercase;
+}
+
+.deal-content h3 {
+    margin: 8px 0;
+    font-size: 19px;
+}
+
+.deal-content h4 {
+    font-size: 14px;
+    margin: 8px 0;
+    color: var(--dark-purple);
+}
+
+.deal-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.expiry-date {
+    margin-top: 12px;
+}
+
+.deal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.detail-button {
+    background: var(--purple);
+    color: white;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.detail-button:hover {
+    background: var(--dark-purple);
+}
+
+.save-button {
+    min-width: 43px;
+    border: 1px solid #E7E2F0;
+    background: white;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 19px;
+    color: var(--purple);
+    transition: 0.2s;
+}
+
+.save-button:hover {
+    background: #F1EBFF;
+    color: #E34D75;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    background: white;
+    border-radius: 18px;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: #EEE8FF;
+    width: 84%;
+    margin: 70px auto;
+    text-align: center;
+    border-radius: 25px;
+    padding: 55px 20px;
+}
+
+.newsletter h2 {
+    font-size: 29px;
+    color: var(--dark-purple);
+}
+
+.newsletter p {
+    margin: 13px 0 25px;
+    color: var(--muted);
+}
+
+.newsletter a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--purple);
+    color: white;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+footer {
+    background: #21183E;
+    color: white;
+    padding: 40px 8%;
+    text-align: center;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    margin: 12px 0;
+    color: #C8C0DA;
+}
+
+footer small {
+    color: #A9A0BC;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        padding: 15px 4%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero {
+        width: 92%;
+        padding: 40px 5%;
+        min-height: 350px;
+    }
+
+    .discount-circle {
+        width: 170px;
+        height: 170px;
+    }
+
+    .discount-circle strong {
+        font-size: 32px;
+    }
+
+    .categories-section,
+    .deals-section,
+    .newsletter {
+        width: 92%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .deals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* TELEFON */
+
+@media (max-width: 550px) {
+
+    .navbar {
+        justify-content: space-between;
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .favorite-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        width: 92%;
+        margin: 20px auto;
+        padding: 35px 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        display: flex;
+    }
+
+    .discount-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .discount-circle strong {
+        font-size: 35px;
+    }
+
+    .categories-section,
+    .deals-section {
+        width: 92%;
+        margin: 45px auto;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    #search-input {
+        width: 100%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 18px 8px;
+    }
+
+    .deals-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .deal-image {
+        height: 210px;
+    }
+
+    .deal-content {
+        padding: 18px;
+    }
+
+    .newsletter {
+        width: 92%;
+        padding: 40px 20px;
+    }
+
+    .newsletter h2 {
+        font-size: 23px;
+    }
+
+    footer {
+        padding: 35px 15px;
+    }
+}
+
+/* ÇOK KÜÇÜK TELEFONLAR */
+
+@media (max-width: 360px) {
+
+    .navbar nav {
+        gap: 8px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .favorite-button {
+        font-size: 11px;
+        padding: 8px;
+    }
+}
+
